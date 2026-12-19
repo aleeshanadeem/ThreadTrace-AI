@@ -1,12 +1,6 @@
 
 import streamlit as st
 
-st.set_page_config(
-    page_title="ThreadTrace AI",
-    page_icon="🧵",
-    layout="wide"
-)
-
 st.title("🧵 ThreadTrace AI")
 st.subheader("Generative & Agentic AI Hackathon Project")
 
