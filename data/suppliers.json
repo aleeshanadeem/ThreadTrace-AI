@@ -1,57 +1,77 @@
 {
   "_meta": {
     "schema_version": "0.1-provisional",
-    "status": "PROVISIONAL - confirm field names with the team leader",
-    "data_policy": "All suppliers are fictional. Names, addresses and registration numbers are invented."
+    "data_policy": "All suppliers are simulated and fictional.",
+    "assumption": "Provisional mock assumption: only 3 suppliers exist, so weaving is performed by SUP-001, treated as a composite spinning + weaving mill. To be confirmed by the team leader.",
+    "field_notes": "'stage' is the supplier's primary stage. 'responsible_batch_stages' lists every batch stage (values used in batches.json) the supplier is responsible for."
   },
   "suppliers": [
     {
       "supplier_id": "SUP-001",
-      "name": "Margalla Spinning Mills (Pvt) Ltd (fictional)",
+      "name": "Margalla Spinning & Weaving Mills (fictional)",
       "stage": "SPINNING",
-      "role": "Spinning Supplier",
+      "role": "Spinning Supplier (composite mill: also performs weaving)",
+      "capabilities": [
+        "SPINNING",
+        "WEAVING"
+      ],
       "location": {
         "city": "Faisalabad",
         "country": "Pakistan"
       },
-      "contact_email": "compliance@margalla-spinning.example",
+      "contact_email": "compliance@margalla-mills.example",
       "registration_no": "FAKE-REG-SPN-0001",
-      "input_material": "Raw cotton",
-      "output_material": "Cotton yarn",
-      "certificate_type": "SPINNING_MATERIAL",
-      "order_ids": ["ORDER-001"]
+      "responsible_batch_stages": [
+        "SPINNING",
+        "WEAVING"
+      ],
+      "responsible_batches": [
+        "BATCH-YRN-001",
+        "BATCH-WVN-001"
+      ],
+      "responsibility_note": "Primary stage is SPINNING. In this mock scenario SUP-001 also weaves yarn into grey fabric (BATCH-WVN-001) because weaving has no separate supplier. Provisional."
     },
     {
       "supplier_id": "SUP-002",
       "name": "Ravi Dyeing & Finishing (Pvt) Ltd (fictional)",
       "stage": "DYEING",
       "role": "Dyeing Supplier",
+      "capabilities": [
+        "DYEING"
+      ],
       "location": {
         "city": "Lahore",
         "country": "Pakistan"
       },
       "contact_email": "quality@ravi-dyeing.example",
       "registration_no": "FAKE-REG-DYE-0002",
-      "input_material": "Cotton yarn",
-      "output_material": "Dyed fabric",
-      "certificate_type": "DYEING_PROCESS",
-      "order_ids": ["ORDER-001"]
+      "responsible_batch_stages": [
+        "DYEING"
+      ],
+      "responsible_batches": [
+        "BATCH-DYE-001"
+      ]
     },
     {
       "supplier_id": "SUP-003",
       "name": "Indus Garments Manufacturing Co. (fictional)",
-      "stage": "GARMENT_MANUFACTURING",
+      "stage": "GARMENT",
       "role": "Garment Supplier",
+      "capabilities": [
+        "GARMENT"
+      ],
       "location": {
         "city": "Sialkot",
         "country": "Pakistan"
       },
       "contact_email": "exports@indus-garments.example",
       "registration_no": "FAKE-REG-GAR-0003",
-      "input_material": "Dyed fabric",
-      "output_material": "Finished garments",
-      "certificate_type": "GARMENT_PRODUCTION",
-      "order_ids": ["ORDER-001"]
+      "responsible_batch_stages": [
+        "GARMENT"
+      ],
+      "responsible_batches": [
+        "BATCH-GAR-001"
+      ]
     }
   ]
 }
