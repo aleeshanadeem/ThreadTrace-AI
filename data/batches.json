@@ -3,7 +3,14 @@
     "schema_version": "0.1-provisional",
     "status": "Batch IDs are Member 5 proposals until the team leader confirms them.",
     "flow": "Cotton -> Spinning -> Weaving -> Dyeing -> Garment -> Export",
-    "reference_date_rule": "Document validity is compared with the batch production_end_date, so results do not depend on today's date."
+    "reference_date_rule": "Document validity is compared with the batch production_end_date, so results do not depend on today's date.",
+    "stage_values": [
+      "COTTON",
+      "SPINNING",
+      "WEAVING",
+      "DYEING",
+      "GARMENT"
+    ]
   },
   "batches": [
     {
@@ -13,7 +20,10 @@
       "material": "Raw cotton (lint)",
       "supplier_id": null,
       "input_batches": [],
-      "output": { "quantity": 1000, "unit": "kg" },
+      "output": {
+        "quantity": 1000,
+        "unit": "kg"
+      },
       "production_start_date": "2026-08-04",
       "production_end_date": "2026-08-04",
       "documents": []
@@ -24,12 +34,25 @@
       "stage": "SPINNING",
       "material": "Cotton yarn, 30s Ne combed",
       "supplier_id": "SUP-001",
-      "input_batches": [{ "batch_id": "BATCH-COT-001", "quantity": 1000, "unit": "kg" }],
-      "output": { "quantity": 950, "unit": "kg" },
+      "input_batches": [
+        {
+          "batch_id": "BATCH-COT-001",
+          "quantity": 1000,
+          "unit": "kg"
+        }
+      ],
+      "output": {
+        "quantity": 950,
+        "unit": "kg"
+      },
       "production_start_date": "2026-08-10",
       "production_end_date": "2026-08-24",
       "documents": [
-        { "document_type": "CERTIFICATE", "document_number": "CERT-SPN-2026-0001", "file": "sample_documents/certificate_01.pdf" }
+        {
+          "document_type": "CERTIFICATE",
+          "document_number": "CERT-SPN-2026-0001",
+          "file": "sample_documents/certificate_01.pdf"
+        }
       ]
     },
     {
@@ -38,8 +61,17 @@
       "stage": "WEAVING",
       "material": "Grey (undyed) woven cotton fabric",
       "supplier_id": "SUP-001",
-      "input_batches": [{ "batch_id": "BATCH-YRN-001", "quantity": 950, "unit": "kg" }],
-      "output": { "quantity": 920, "unit": "kg" },
+      "input_batches": [
+        {
+          "batch_id": "BATCH-YRN-001",
+          "quantity": 950,
+          "unit": "kg"
+        }
+      ],
+      "output": {
+        "quantity": 920,
+        "unit": "kg"
+      },
       "production_start_date": "2026-08-28",
       "production_end_date": "2026-09-08",
       "documents": []
@@ -50,13 +82,31 @@
       "stage": "DYEING",
       "material": "Dyed woven cotton fabric, navy blue",
       "supplier_id": "SUP-002",
-      "input_batches": [{ "batch_id": "BATCH-WVN-001", "quantity": 920, "unit": "kg" }],
-      "output": { "quantity": 900, "unit": "kg" },
+      "input_batches": [
+        {
+          "batch_id": "BATCH-WVN-001",
+          "quantity": 920,
+          "unit": "kg"
+        }
+      ],
+      "output": {
+        "quantity": 900,
+        "unit": "kg"
+      },
       "production_start_date": "2026-09-12",
       "production_end_date": "2026-09-22",
       "documents": [
-        { "document_type": "TEST_REPORT", "document_number": "TR-DYE-2026-0001", "file": "sample_documents/test_report_01.pdf" }
-      ]
+        {
+          "document_type": "TEST_REPORT",
+          "document_number": "TR-DYE-2026-0001",
+          "file": "sample_documents/test_report_01.pdf"
+        }
+      ],
+      "unused_output": {
+        "quantity": 50,
+        "unit": "kg",
+        "note": "Mock scenario: 900 kg dyed fabric produced, only 850 kg consumed by BATCH-GAR-001. The 50 kg difference is leftover fabric / cutting and process loss at the garment stage and is not shipped."
+      }
     },
     {
       "batch_id": "BATCH-GAR-001",
@@ -64,18 +114,38 @@
       "stage": "GARMENT",
       "material": "Men's woven cotton shirt, navy blue",
       "supplier_id": "SUP-003",
-      "input_batches": [{ "batch_id": "BATCH-DYE-001", "quantity": 850, "unit": "kg" }],
-      "output": { "quantity": 3000, "unit": "pcs" },
+      "input_batches": [
+        {
+          "batch_id": "BATCH-DYE-001",
+          "quantity": 850,
+          "unit": "kg"
+        }
+      ],
+      "output": {
+        "quantity": 3000,
+        "unit": "pcs"
+      },
       "production_start_date": "2026-09-30",
       "production_end_date": "2026-10-28",
       "documents": [
-        { "document_type": "PRODUCTION_RECORD", "document_number": "PR-GAR-2026-0001", "file": "sample_documents/production_record_01.pdf" }
-      ]
+        {
+          "document_type": "PRODUCTION_RECORD",
+          "document_number": "PR-GAR-2026-0001",
+          "file": "sample_documents/production_record_01.pdf"
+        }
+      ],
+      "input_note": "850 kg of the 900 kg dyed fabric was used; the remaining 50 kg is leftover/process loss (see unused_output on BATCH-DYE-001)."
     }
   ],
   "lineage": {
     "order_id": "ORDER-001",
-    "chain": ["BATCH-COT-001", "BATCH-YRN-001", "BATCH-WVN-001", "BATCH-DYE-001", "BATCH-GAR-001"],
-    "quantity_notes": "1000 kg cotton -> 950 kg yarn -> 920 kg grey fabric -> 900 kg dyed fabric -> 850 kg used -> 3000 shirts"
+    "chain": [
+      "BATCH-COT-001",
+      "BATCH-YRN-001",
+      "BATCH-WVN-001",
+      "BATCH-DYE-001",
+      "BATCH-GAR-001"
+    ],
+    "quantity_notes": "1000 kg cotton -> 950 kg yarn -> 920 kg grey fabric -> 900 kg dyed fabric -> 850 kg used by garment (50 kg leftover/process loss, not shipped) -> 3000 shirts"
   }
 }
