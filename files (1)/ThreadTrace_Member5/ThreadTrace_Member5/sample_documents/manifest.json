@@ -1,0 +1,207 @@
+{
+  "_meta": {
+    "schema_version": "0.1-provisional",
+    "note": "'printed' holds what is physically printed on each PDF (ground truth from the generator). It is NOT extraction-service output. 'expected_findings' uses provisional finding codes - rename once the compliance service defines its own.",
+    "finding_codes": [
+      "VALID",
+      "MISSING_CERTIFICATE",
+      "EXPIRED_CERTIFICATE",
+      "SUPPLIER_MISMATCH",
+      "BATCH_MISMATCH",
+      "QUANTITY_MISMATCH",
+      "LOW_CONFIDENCE_HUMAN_REVIEW"
+    ]
+  },
+  "documents": [
+    {
+      "file": "spinning_certificate_valid.pdf",
+      "scenario_id": "SCN-VALID-SPN",
+      "certificate_type": "SPINNING_MATERIAL",
+      "searchable_text": true,
+      "defect": null,
+      "printed": {
+        "certificate_number": "CERT-SPN-2026-0001",
+        "supplier_id": "SUP-001",
+        "batch_id": "BATCH-YRN-001",
+        "order_id": "ORDER-001",
+        "issue_date": "2026-08-26",
+        "expiry_date": "2027-08-25",
+        "input_batch_id": "BATCH-COT-001",
+        "input_quantity": "1,000 kg",
+        "output_quantity": "950 kg"
+      },
+      "expected_findings": [
+        "VALID"
+      ]
+    },
+    {
+      "file": "dyeing_certificate_valid.pdf",
+      "scenario_id": "SCN-VALID-DYE",
+      "certificate_type": "DYEING_PROCESS",
+      "searchable_text": true,
+      "defect": null,
+      "printed": {
+        "certificate_number": "CERT-DYE-2026-0001",
+        "supplier_id": "SUP-002",
+        "batch_id": "BATCH-FAB-001",
+        "order_id": "ORDER-001",
+        "issue_date": "2026-09-14",
+        "expiry_date": "2027-09-13",
+        "input_batch_id": "BATCH-YRN-001",
+        "input_quantity": "950 kg",
+        "output_quantity": "900 kg"
+      },
+      "expected_findings": [
+        "VALID"
+      ]
+    },
+    {
+      "file": "garment_certificate_valid.pdf",
+      "scenario_id": "SCN-VALID-GAR",
+      "certificate_type": "GARMENT_PRODUCTION",
+      "searchable_text": true,
+      "defect": null,
+      "printed": {
+        "certificate_number": "CERT-GAR-2026-0001",
+        "supplier_id": "SUP-003",
+        "batch_id": "BATCH-GAR-001",
+        "order_id": "ORDER-001",
+        "issue_date": "2026-10-20",
+        "expiry_date": "2027-10-19",
+        "input_batch_id": "BATCH-FAB-001",
+        "input_quantity": "850 kg",
+        "output_quantity": "3,000 pcs"
+      },
+      "expected_findings": [
+        "VALID"
+      ]
+    },
+    {
+      "file": "problem_dyeing_certificate_expired.pdf",
+      "scenario_id": "SCN-EXPIRED",
+      "certificate_type": "DYEING_PROCESS",
+      "searchable_text": true,
+      "defect": "Certificate expired 2026-02-28, before BATCH-FAB-001 production ended (2026-09-12)",
+      "printed": {
+        "certificate_number": "CERT-DYE-2025-0099",
+        "supplier_id": "SUP-002",
+        "batch_id": "BATCH-FAB-001",
+        "order_id": "ORDER-001",
+        "issue_date": "2025-03-01",
+        "expiry_date": "2026-02-28",
+        "input_batch_id": "BATCH-YRN-001",
+        "input_quantity": "950 kg",
+        "output_quantity": "900 kg"
+      },
+      "expected_findings": [
+        "EXPIRED_CERTIFICATE"
+      ]
+    },
+    {
+      "file": "problem_garment_certificate_supplier_mismatch.pdf",
+      "scenario_id": "SCN-SUPPLIER-MISMATCH",
+      "certificate_type": "GARMENT_PRODUCTION",
+      "searchable_text": true,
+      "defect": "Certificate names SUP-002 but BATCH-GAR-001 was produced by SUP-003",
+      "printed": {
+        "certificate_number": "CERT-GAR-2026-0002",
+        "supplier_id": "SUP-002",
+        "batch_id": "BATCH-GAR-001",
+        "order_id": "ORDER-001",
+        "issue_date": "2026-10-20",
+        "expiry_date": "2027-10-19",
+        "input_batch_id": "BATCH-FAB-001",
+        "input_quantity": "850 kg",
+        "output_quantity": "3,000 pcs"
+      },
+      "expected_findings": [
+        "SUPPLIER_MISMATCH"
+      ]
+    },
+    {
+      "file": "problem_spinning_certificate_batch_mismatch.pdf",
+      "scenario_id": "SCN-BATCH-MISMATCH",
+      "certificate_type": "SPINNING_MATERIAL",
+      "searchable_text": true,
+      "defect": "Certificate references BATCH-YRN-009, which does not exist; SUP-001's batch is BATCH-YRN-001",
+      "printed": {
+        "certificate_number": "CERT-SPN-2026-0002",
+        "supplier_id": "SUP-001",
+        "batch_id": "BATCH-YRN-009",
+        "order_id": "ORDER-001",
+        "issue_date": "2026-08-26",
+        "expiry_date": "2027-08-25",
+        "input_batch_id": "BATCH-COT-001",
+        "input_quantity": "1,000 kg",
+        "output_quantity": "950 kg"
+      },
+      "expected_findings": [
+        "BATCH_MISMATCH"
+      ]
+    },
+    {
+      "file": "problem_garment_certificate_quantity_mismatch.pdf",
+      "scenario_id": "SCN-QUANTITY-MISMATCH",
+      "certificate_type": "GARMENT_PRODUCTION",
+      "searchable_text": true,
+      "defect": "Certificate says 2,400 pcs; batch record and ORDER-001 say 3,000 pcs",
+      "printed": {
+        "certificate_number": "CERT-GAR-2026-0003",
+        "supplier_id": "SUP-003",
+        "batch_id": "BATCH-GAR-001",
+        "order_id": "ORDER-001",
+        "issue_date": "2026-10-20",
+        "expiry_date": "2027-10-19",
+        "input_batch_id": "BATCH-FAB-001",
+        "input_quantity": "850 kg",
+        "output_quantity": "2,400 pcs"
+      },
+      "expected_findings": [
+        "QUANTITY_MISMATCH"
+      ]
+    },
+    {
+      "file": "problem_spinning_certificate_low_quality_scan.pdf",
+      "scenario_id": "SCN-LOW-CONFIDENCE",
+      "certificate_type": "SPINNING_MATERIAL",
+      "searchable_text": false,
+      "defect": "Image-only, blurred, skewed, low-contrast scan of the valid spinning certificate. NO searchable text on purpose (exception to the searchable-text rule) so that extraction confidence should be low and the document routed to human review",
+      "printed": {
+        "note": "Same content as spinning_certificate_valid.pdf (CERT-SPN-2026-0001), but degraded; do not rely on it being legible"
+      },
+      "expected_findings": [
+        "LOW_CONFIDENCE_HUMAN_REVIEW"
+      ]
+    }
+  ],
+  "submission_scenarios": [
+    {
+      "scenario_id": "SCN-ALL-VALID",
+      "description": "Complete valid evidence pack for ORDER-001",
+      "files": [
+        "spinning_certificate_valid.pdf",
+        "dyeing_certificate_valid.pdf",
+        "garment_certificate_valid.pdf"
+      ],
+      "expected_findings": [
+        "VALID"
+      ]
+    },
+    {
+      "scenario_id": "SCN-MISSING",
+      "description": "SUP-003 has not uploaded its garment certificate",
+      "files": [
+        "spinning_certificate_valid.pdf",
+        "dyeing_certificate_valid.pdf"
+      ],
+      "expected_findings": [
+        "MISSING_CERTIFICATE"
+      ],
+      "expected_missing": {
+        "supplier_id": "SUP-003",
+        "batch_id": "BATCH-GAR-001",
+        "certificate_type": "GARMENT_PRODUCTION"
+      }
+    }
+  ]
+}
