@@ -84,3 +84,119 @@ How the tests work: they parse the real PDFs, and for faulty-document scenarios 
 - Extraction confidence values in TC-07 are assumed numbers, not scores from a real extraction service.
 - No backend integration tests, no frontend and no screenshots yet.
 - Not an official compliance, legal or regulatory standard.
+
+## Member 1 — AI Document Intelligence / PDF Extraction
+
+### Overview
+Implemented a PDF document extraction module for the ThreadTrace AI project. It extracts text and important information from textile supply chain documents and returns structured data for further processing.
+
+### Technology Used
+- Python
+- pdfplumber
+- Regular Expressions (re)
+- JSON-compatible Python dictionaries
+
+### Implemented Files
+
+1. services/pdf_extractor.py 
+
+Responsible for:
+- Reading PDF documents using pdfplumber.
+- Extracting text from all PDF pages.
+- Preserving the original filename.
+- Storing page-wise extracted text.
+- Returning total page count.
+- Reporting extraction status ("SUCCESS" or "NO_TEXT_FOUND").
+
+2. agents/document_agent.py 
+
+Responsible for:
+- Classifying documents into:
+  - CERTIFICATE
+  - PRODUCTION_RECORD
+  - TEST_REPORT
+- Extracting important document information:
+  - Document Number
+  - Supplier ID
+  - Supplier Name
+  - Order ID
+  - Batch ID
+  - Issue Date
+  - Expiry Date
+  - Production Start Date
+  - Production End Date
+  - Material
+  - Product
+  - Input Batch ID
+  - Input Quantity
+  - Output Quantity
+  - Overall Result
+- Separating quantity into numeric value and unit.
+- Providing confidence estimates for extracted fields.
+- Preserving source page references.
+- Returning "None" for missing information instead of fabricating values.
+
+### Structured Output
+
+The document agent returns a structured Python dictionary containing:
+
+- File name
+- Document type
+- Document type confidence
+- Total pages
+- Extraction status
+- Extracted fields
+- Field values
+- Confidence estimates
+- Source page references
+
+The returned dictionary can be serialized into JSON for integration with other project modules.
+
+### Testing
+
+Created:
+
+"tests/test_document_extraction.py"
+
+Tested the extraction module against three sample PDF documents:
+
+1. certificate_01.pdf
+2. production_record_01.pdf
+3. test_report_01.pdf
+
+### Installation
+
+Install the required PDF extraction library:
+
+
+python -m pip install pdfplumber
+
+
+### Run Tests
+
+From the project root directory, execute:
+
+
+python tests/test_document_extraction.py
+
+### Test Results
+
+All three sample documents were successfully processed.
+
+- Certificate classification: Passed
+- Production record classification: Passed
+- Test report classification: Passed
+- Supplier and batch extraction: Passed
+- Quantity and unit extraction: Passed
+- Confidence estimates: Passed
+- Source page references: Passed
+- Extraction status: Passed
+
+Final Result: All three sample document tests passed successfully.
+
+### Notes and Limitations
+
+- Confidence values are heuristic estimates, not scientifically calibrated probabilities.
+- Missing information is returned as "None".
+- OCR for image-based scanned PDFs is not currently implemented.
+- Sample documents contain simulated project data and are not official certificates or compliance documents.
