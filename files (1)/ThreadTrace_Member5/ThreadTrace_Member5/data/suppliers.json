@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "schema_version": "0.1-provisional",
+    "status": "PROVISIONAL - confirm field names with the team leader",
+    "data_policy": "All suppliers are fictional. Names, addresses and registration numbers are invented."
+  },
+  "suppliers": [
+    {
+      "supplier_id": "SUP-001",
+      "name": "Margalla Spinning Mills (Pvt) Ltd (fictional)",
+      "stage": "SPINNING",
+      "role": "Spinning Supplier",
+      "location": {
+        "city": "Faisalabad",
+        "country": "Pakistan"
+      },
+      "contact_email": "compliance@margalla-spinning.example",
+      "registration_no": "FAKE-REG-SPN-0001",
+      "input_material": "Raw cotton",
+      "output_material": "Cotton yarn",
+      "certificate_type": "SPINNING_MATERIAL",
+      "order_ids": ["ORDER-001"]
+    },
+    {
+      "supplier_id": "SUP-002",
+      "name": "Ravi Dyeing & Finishing (Pvt) Ltd (fictional)",
+      "stage": "DYEING",
+      "role": "Dyeing Supplier",
+      "location": {
+        "city": "Lahore",
+        "country": "Pakistan"
+      },
+      "contact_email": "quality@ravi-dyeing.example",
+      "registration_no": "FAKE-REG-DYE-0002",
+      "input_material": "Cotton yarn",
+      "output_material": "Dyed fabric",
+      "certificate_type": "DYEING_PROCESS",
+      "order_ids": ["ORDER-001"]
+    },
+    {
+      "supplier_id": "SUP-003",
+      "name": "Indus Garments Manufacturing Co. (fictional)",
+      "stage": "GARMENT_MANUFACTURING",
+      "role": "Garment Supplier",
+      "location": {
+        "city": "Sialkot",
+        "country": "Pakistan"
+      },
+      "contact_email": "exports@indus-garments.example",
+      "registration_no": "FAKE-REG-GAR-0003",
+      "input_material": "Dyed fabric",
+      "output_material": "Finished garments",
+      "certificate_type": "GARMENT_PRODUCTION",
+      "order_ids": ["ORDER-001"]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+pytest>=8.0
+pdfplumber>=0.11
+reportlab>=4.0
+pillow>=10.0
+requests>=2.31   # only used by integration tests

@@ -1,0 +1,20 @@
+{
+  "_readme": "PLACEHOLDER. Every value is null because no API contract has been provided yet. Fill this in with the team's REAL endpoints; do not guess. Integration tests skip while base_url / path are null.",
+  "base_url": null,
+  "timeout_seconds": 60,
+  "operations": {
+    "analyze_document": {
+      "method": null,
+      "path": null,
+      "file_field": null,
+      "response": {
+        "findings_path": null,
+        "needs_review_path": null
+      }
+    }
+  },
+  "finding_code_map": {
+    "_readme": "Optional: map the compliance service's real codes to our provisional codes, e.g. {\"CERT_EXPIRED\": \"EXPIRED_CERTIFICATE\"}"
+  },
+  "low_confidence_threshold": null
+}
