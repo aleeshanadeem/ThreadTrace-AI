@@ -1,39 +1,28 @@
 {
   "_meta": {
     "schema_version": "0.1-provisional",
-    "data_policy": "All suppliers are simulated and fictional.",
-    "assumption": "Weaving has no supplier of its own in the brief (only 3 suppliers). Provisionally SUP-001 is a composite spinning + weaving mill. Confirm with the team leader."
+    "data_policy": "All orders are simulated and fictional."
   },
-  "suppliers": [
+  "orders": [
     {
-      "supplier_id": "SUP-001",
-      "name": "Margalla Spinning & Weaving Mills (fictional)",
-      "stage": "SPINNING",
-      "role": "Spinning Supplier",
-      "capabilities": ["SPINNING", "WEAVING"],
-      "location": { "city": "Faisalabad", "country": "Pakistan" },
-      "contact_email": "compliance@margalla-mills.example",
-      "registration_no": "FAKE-REG-SPN-0001"
-    },
-    {
-      "supplier_id": "SUP-002",
-      "name": "Ravi Dyeing & Finishing (Pvt) Ltd (fictional)",
-      "stage": "DYEING",
-      "role": "Dyeing Supplier",
-      "capabilities": ["DYEING"],
-      "location": { "city": "Lahore", "country": "Pakistan" },
-      "contact_email": "quality@ravi-dyeing.example",
-      "registration_no": "FAKE-REG-DYE-0002"
-    },
-    {
-      "supplier_id": "SUP-003",
-      "name": "Indus Garments Manufacturing Co. (fictional)",
-      "stage": "GARMENT_MANUFACTURING",
-      "role": "Garment Supplier",
-      "capabilities": ["GARMENT_MANUFACTURING"],
-      "location": { "city": "Sialkot", "country": "Pakistan" },
-      "contact_email": "exports@indus-garments.example",
-      "registration_no": "FAKE-REG-GAR-0003"
+      "order_id": "ORDER-001",
+      "buyer": "Fictional Buyer GmbH",
+      "destination": "Hamburg, Germany",
+      "product": {
+        "description": "Men's woven cotton shirt, navy blue",
+        "quantity": 3000,
+        "unit": "pcs"
+      },
+      "supplier_ids": ["SUP-001", "SUP-002", "SUP-003"],
+      "batch_chain": [
+        "BATCH-COT-001",
+        "BATCH-YRN-001",
+        "BATCH-WVN-001",
+        "BATCH-DYE-001",
+        "BATCH-GAR-001"
+      ],
+      "final_batch_id": "BATCH-GAR-001",
+      "shipment_target": "2026-11-15"
     }
   ]
 }
