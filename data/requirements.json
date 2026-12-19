@@ -1,7 +1,12 @@
 {
   "_meta": {
     "schema_version": "0.1-provisional",
-    "status": "Provisional compliance checklist proposed by Member 5. Finding codes and the confidence threshold must be confirmed with the compliance-service owner."
+    "status": "Provisional compliance checklist proposed by Member 5. Finding codes and the confidence threshold must be confirmed with the compliance-service owner.",
+    "provisional_values": {
+      "confidence_threshold": "0.75 - provisional until confirmed with the compliance-service owner",
+      "quantity_tolerance_percent": "0 (exact match) - provisional until confirmed with the compliance-service owner"
+    },
+    "disclaimer": "Simulated checklist for a hackathon MVP. It is not an official legal or regulatory compliance standard."
   },
   "document_types": {
     "CERTIFICATE": "Spinning Material Certificate",
@@ -11,18 +16,70 @@
   "confidence_threshold": 0.75,
   "quantity_tolerance_percent": 0,
   "required_documents": [
-    { "supplier_id": "SUP-001", "batch_id": "BATCH-YRN-001", "document_type": "CERTIFICATE" },
-    { "supplier_id": "SUP-002", "batch_id": "BATCH-DYE-001", "document_type": "TEST_REPORT" },
-    { "supplier_id": "SUP-003", "batch_id": "BATCH-GAR-001", "document_type": "PRODUCTION_RECORD" }
+    {
+      "supplier_id": "SUP-001",
+      "batch_id": "BATCH-YRN-001",
+      "document_type": "CERTIFICATE"
+    },
+    {
+      "supplier_id": "SUP-002",
+      "batch_id": "BATCH-DYE-001",
+      "document_type": "TEST_REPORT"
+    },
+    {
+      "supplier_id": "SUP-003",
+      "batch_id": "BATCH-GAR-001",
+      "document_type": "PRODUCTION_RECORD"
+    }
   ],
   "requirements": [
-    { "requirement_id": "REQ-001", "title": "Required document submitted", "description": "Every entry in required_documents must have a matching submitted document.", "finding_code": "MISSING_DOCUMENT" },
-    { "requirement_id": "REQ-002", "title": "Document not expired", "description": "Where a document has an expiry date, it must not be earlier than the batch production_end_date.", "finding_code": "EXPIRED_DOCUMENT" },
-    { "requirement_id": "REQ-003", "title": "Supplier ID matches batch", "description": "Supplier ID on the document must equal the supplier_id of the referenced batch.", "finding_code": "SUPPLIER_MISMATCH" },
-    { "requirement_id": "REQ-004", "title": "Batch ID exists", "description": "Batch ID on the document must exist in batches.json.", "finding_code": "BATCH_MISMATCH" },
-    { "requirement_id": "REQ-005", "title": "Quantity matches batch record", "description": "Quantity on the document must equal the batch output within quantity_tolerance_percent.", "finding_code": "QUANTITY_MISMATCH" },
-    { "requirement_id": "REQ-006", "title": "Laboratory test passed", "description": "A TEST_REPORT must have Overall Result PASS.", "finding_code": "TEST_FAILED" },
-    { "requirement_id": "REQ-007", "title": "Extraction confidence sufficient", "description": "Extraction confidence below confidence_threshold routes the document to human review.", "finding_code": "LOW_CONFIDENCE_HUMAN_REVIEW" },
-    { "requirement_id": "REQ-008", "title": "Batch lineage complete", "description": "Every input batch of a batch must exist and belong to the same order.", "finding_code": "LINEAGE_BROKEN" }
+    {
+      "requirement_id": "REQ-001",
+      "title": "Required document submitted",
+      "description": "Every entry in required_documents must have a matching submitted document.",
+      "finding_code": "MISSING_DOCUMENT"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Document not expired",
+      "description": "Where a document has an expiry date, it must not be earlier than the batch production_end_date.",
+      "finding_code": "EXPIRED_DOCUMENT"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Supplier ID matches batch",
+      "description": "Supplier ID on the document must equal the supplier_id of the referenced batch.",
+      "finding_code": "SUPPLIER_MISMATCH"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Batch ID exists",
+      "description": "Batch ID on the document must exist in batches.json.",
+      "finding_code": "BATCH_MISMATCH"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Quantity matches batch record",
+      "description": "Quantity on the document must equal the batch output within quantity_tolerance_percent.",
+      "finding_code": "QUANTITY_MISMATCH"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Laboratory test passed",
+      "description": "A TEST_REPORT must have Overall Result PASS.",
+      "finding_code": "TEST_FAILED"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Extraction confidence sufficient",
+      "description": "Extraction confidence below confidence_threshold routes the document to human review. It is NOT an automatic rejection.",
+      "finding_code": "LOW_CONFIDENCE_HUMAN_REVIEW"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Batch lineage complete",
+      "description": "Every input batch of a batch must exist and belong to the same order.",
+      "finding_code": "LINEAGE_BROKEN"
+    }
   ]
 }
