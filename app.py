@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api.routes import orders, traceability, documents, compliance
+from api.routes import orders, traceability, documents, compliance,audit
 
 app = FastAPI(
     title="ThreadTrace AI",
@@ -23,7 +23,7 @@ app.include_router(orders.router, prefix="/api/v1")
 app.include_router(traceability.router, prefix="/api/v1")
 app.include_router(documents.router, prefix="/api/v1")
 app.include_router(compliance.router, prefix="/api/v1")
-
+app.include_router(audit.router, prefix="/api/v1")
 
 @app.get("/api/v1/health", tags=["Health"])
 def health_check():
